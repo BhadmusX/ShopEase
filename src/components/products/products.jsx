@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 export default function Products() {
   const {fetchProduct, productData, productError, productLoading} = useFetchProducts();
   console.log(productData);
-  const productList = Array.isArray(productData) ? productData : [];
+  const productList = Array.isArray(productData.products) ? productData.products : [];
 
   useEffect(() => {
     fetchProduct();
