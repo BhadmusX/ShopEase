@@ -38,6 +38,14 @@
     font-weight: 600;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;   
 }
+.stock{
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #005236;
+}
+.outOfStock{
+    color: #a12e2e;
+}
 .infoContainer{
     display: flex;
     flex-direction: column;
