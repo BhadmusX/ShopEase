@@ -54,6 +54,7 @@
     transition: background-color 0.2s, color 0.2s;
     white-space: nowrap;
     scroll-snap-align: start;
+    font-family: sans-serif;
     
 }
 .heroLink:hover{
@@ -64,8 +65,4 @@ background-color: #f1f5f9;
     color: white;
     background-color: #005236;
 
-}
-.heroBtnText{
-    font-family: sans-serif;
-    font-size: clamp(1rem, 3vw, 1.5rem);
 }
