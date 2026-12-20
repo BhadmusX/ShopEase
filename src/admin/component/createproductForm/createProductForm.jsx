@@ -8,6 +8,7 @@ const CreateproductForm = ({
 }) => {
     const [title, setTitle] = useState(initialValues.title || "");
     const [price, setPrice] = useState(initialValues.price || "");
+    const [stock, setStock] = useState(initialValues.stock ?? 0);
     const [category, setCategory] = useState(initialValues.category || "clothing");
     const [imageUrl, setImageUrl] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -39,6 +40,7 @@ const CreateproductForm = ({
         formdata.append("title", title);
         formdata.append("category", category);
         formdata.append("price", price);
+        formdata.append("stock", String(stock));
 
         if(imageUrl) formdata.append('imageUrl', imageUrl);
 
@@ -85,6 +87,19 @@ const CreateproductForm = ({
                     id="price"
                     value={price} 
                     onChange={(e) => setPrice(e.target.value)}/>
+                </label>
+
+                 <label htmlFor="stock">
+                    Stock
+                    <input type="number"
+                    className={styles.input}
+                    placeholder="0"
+                    name="stock"
+                    id="stock"
+                    min="0"
+                    step="1"
+                    value={stock}
+                    onChange={(e) => setStock(Math.max(0, Math.floor(Number(e.target.value) || 0)))}/>
                 </label>
 
                  <label htmlFor="image">
