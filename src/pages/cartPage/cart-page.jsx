@@ -10,8 +10,10 @@ export function CartPage(){
           <div className={styles.appWrapper}>
             <Navbar/>
             <main className={styles.main}>
-                 {cartItems.length === 0 ? <EmptyCart/> : <Cart/>
-   
+                 {cartItems.length === 0 ? <EmptyCart/> :  <div className={styles.container}>
+                             <h1 className={styles.text}>Your Shopping Cart</h1>
+                             <Cart/>
+                             </div>
     }
             </main>
             <Footer/>
