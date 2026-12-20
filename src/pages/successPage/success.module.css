@@ -2,8 +2,7 @@
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 20vh 20px;
-    align-items: center;
+    padding: 25px 20px;
 }
 .appWrapper{
     display: flex;
@@ -38,17 +37,16 @@
     font-family: sans-serif;
     font-weight: 600;
 }
+
 .paymentSuccessCard{
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 10px;
-}
-a{
-    color: #005236;
-    font-size: clamp(1rem, 3vw, 1.3rem);
-    font-family: sans-serif;
+    border: 1px solid #a0baac;
+    padding: 100px 20px;
+    border-radius: 10px;
 }
 .text{
     color: #005236;
@@ -56,7 +54,7 @@ a{
     font-family: sans-serif;
 }
 .text h1{
-    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-size: clamp(2rem, 3vw, 2rem);
 }
 .text p {
    font-size: clamp(1.1rem, 3vw, 1.5rem);
@@ -76,4 +74,47 @@ a{
   to {
     transform: rotate(360deg);
   }
+}
+
+.iconContainer{
+    background-color: #a0baac;
+    padding: 10px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    outline: 2px solid #8eac9c;
+    outline-offset: 4px;
+}
+.btnContainer{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.trackOrder{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: #005236;
+    color: white;
+    gap: 5px;
+    border-radius: 7px;
+    padding: 7px 40px;
+    border: none;
+    font-family: sans-serif;
+    font-weight: 600;
+}
+.shopLink{
+     display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #005236;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    font-family: sans-serif;
 }
