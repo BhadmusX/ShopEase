@@ -6,6 +6,7 @@ import useAuth from "../../hooks/useAuth";
 import { useNavigate, useParams } from "react-router";
 import toast from "react-hot-toast";
 import { Eye, EyeOff } from "lucide-react";
+import { Link } from "react-router";
 const ResetPassword = () => {
 
     const {resetLoading, resetPassword} = useAuth();
@@ -15,6 +16,7 @@ const ResetPassword = () => {
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
     const [showConPassword, setShowConPassword] = useState(false)
+    const [resetError, setResetError] = useState(null);
 
     const handleSubmit = async(e) => {
         e.preventDefault();
@@ -23,11 +25,20 @@ const ResetPassword = () => {
             toast.error("Password do not match");
             return;
         }
-        const resetSucceeded = await resetPassword({token: token, newPassword: password})
-        if(resetSucceeded){
+        setResetError(null);
+        try {
+            const resetSucceeded = await resetPassword({token: token, newPassword: password})
+            if(resetSucceeded){
             setPassword('');
             setConfirmPassword('');
             navigate('/signin', {replace: true});
+            }
+        } catch(err) {
+            if(err.code === "INVALID_RESET_TOKEN") {
+                setResetError("This password reset link is invalid or has expired. Request a new link to continue.");
+                return;
+            }
+            toast.error(err.message || "Unable to reset password");
         }
     }
     return(
@@ -42,6 +53,12 @@ const ResetPassword = () => {
                 <div className={styles.formContainer}>
 
                     <form className={styles.form} onSubmit={(e) => handleSubmit(e)}>
+                    {resetError && (
+                        <div role="alert" className={styles.resetError}>
+                            <p>{resetError}</p>
+                            <Link to="/forgotpassword">Request a new reset link</Link>
+                        </div>
+                    )}
                     <label htmlFor="password">
                         New Password
                         <div className={styles.passwordContainer}>
