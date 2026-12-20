@@ -1,4 +1,4 @@
-
+import {createApiErrorFromResponse, ApiError} from "../utils/apiError";
 const API_URL = import.meta.env.VITE_API_URL;
 
 let isrefreshing = false;
@@ -26,7 +26,11 @@ async function fetchWithAuth(url, options ={}){
     }
 
     if(url.includes('/refresh') || config._retry) {
-        throw new Error('auth:session-expired');
+        throw new ApiError(
+            "Your session has expired. Please sign in again.",
+            "SESSION_EXPIRED",
+            response.status
+        );
     }
 
     config._retry = true;
@@ -47,7 +51,10 @@ async function fetchWithAuth(url, options ={}){
         });
 
         if(!refreshResponse.ok){
-            throw new Error('refresh token invalid or expired');
+            throw await createApiErrorFromResponse(
+                refreshResponse,
+                "Your session has expired. Please sign in again."
+            );
         }
 
         processQueue(null);
