@@ -12,6 +12,7 @@ import SignUpPage from "../pages/signupPage/signupPage.jsx";
 import SignInPage from "../pages/signinPage/signinPage.jsx";
 import ProtectedRoute from "./protectedroute.jsx";
 import SucessPage from "../pages/successPage/success.jsx";
+import CancelPage from "../pages/cancelPage/cancelPage.jsx";
 import AdminDashboard from "../admin/pages/admindashboard/admindashboard.jsx";
 import CreateProductPage from "../admin/pages/createProductPage/createProductPage.jsx";
 import ProductsPage from "../admin/pages/productsPage/productsPage.jsx";
@@ -69,6 +70,10 @@ const router = createBrowserRouter([
     {
         path: 'purchase-success',
         element: <SucessPage/>
+    },
+    {
+        path: 'purchase-cancel',
+        element: <CancelPage/>
     },
     {
         path: "cart",
