@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import AuthContext from "./AuthContext.jsx";
 import fetchWithAuth from "../api/fetchwithAuth.js";
-import {createApiErrorFromResponse} from "../utils/apiError";
+import {ApiError, parseApiErrorPayload} from "../utils/apiError";
 import toast from "react-hot-toast";
 const API_URL = import.meta.env.VITE_API_URL;
 export default function AuthProvider ({children}){
@@ -63,13 +63,13 @@ export default function AuthProvider ({children}){
             setForgotLoading(true);
             const newBody = JSON.stringify({email});
             const response = await fetch(`${API_URL}/forgotpassword` ,{method: 'POST', body: newBody, headers: {"Content-type": "application/json"}, credentials: "include"});
-            const data = await response.json();
+            const data = await response.json().catch(() => null);
+            const {message} = parseApiErrorPayload(data, "Unable to send reset link");
             if (!response.ok) {
-                const apiError = await createApiErrorFromResponse(response, "Unable to send reset link");
-                toast.error(apiError.message);
+                toast.error(message);
                 return false;
             }
-            toast.success(data.message);
+            toast.success(message);
             setForgotModal(true);
             return true;
         }catch(err){
@@ -86,17 +86,13 @@ export default function AuthProvider ({children}){
             setResetLoading(true);
             const newBody = JSON.stringify({token:token, newPassword: newPassword})
             const response = await fetch(`${API_URL}/resetpassword`, {method: 'POST',  headers: {'Content-Type': "application/json"}, body: newBody, credentials: "include"});
-            const data = await response.json();
+            const data = await response.json().catch(() => null);
+            const {message, code} = parseApiErrorPayload(data, "Password reset successfully");
             if (!response.ok) {
-                const apiError = await createApiErrorFromResponse(response);
-                toast.error(apiError.message);
-                return false;
+                throw new ApiError(message, code, response.status);
             }
-            toast.success(data.message || "Password reset successfully");
+            toast.success(message);
             return true;
-        }catch(err){
-            toast.error(err.message);
-            return false;
         }finally{
             setResetLoading(false)
         }
