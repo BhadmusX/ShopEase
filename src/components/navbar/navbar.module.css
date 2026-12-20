@@ -5,12 +5,17 @@
     align-items: center;
     padding: 20px 10px;
     border-bottom: 1px solid #565E74;
+    background-color: #005236;
+    position: sticky;
+    z-index: 100;
+    top: 0;
 }
 .appname{
     color: #005236;
     font-size: clamp(1.5rem, 4vw, 1.9rem);
     font-weight: 700;
     font-family:sans-serif;
+    color: white;
 }
 a{
     list-style: none;
@@ -61,7 +66,7 @@ a{
 .span{
     width: 20px;
     height: 2px;
-    background-color: #005236;
+    background-color: white;
     display: block;
 }
 .navContainer{

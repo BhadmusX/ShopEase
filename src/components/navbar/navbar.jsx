@@ -33,10 +33,10 @@ export const Navbar = () => {
             <div className={styles.navContainer}>
                 <div className={styles.navIcons}>
                     <NavLink to="/wishlist" className={styles.iconLink}>
-                    <Heart size={25} className={styles.navIcon}/><span className={wishCount> 0 && styles.itemsLength}>{wishCount> 0 && wishCount}</span>
+                    <Heart size={25} className={styles.navIcon} color="white"/><span className={wishCount> 0 && styles.itemsLength}>{wishCount> 0 && wishCount}</span>
                     </NavLink>
                     <NavLink to="/cart" className={styles.iconLink}>
-                        <ShoppingCart size={25} className={styles.navIcon}/><span className={cartCount > 0 && styles.itemsLength}>{cartCount > 0 && cartCount}</span>
+                        <ShoppingCart size={25} className={styles.navIcon} color="white"/><span className={cartCount > 0 && styles.itemsLength}>{cartCount > 0 && cartCount}</span>
                     </NavLink>
                 </div>
 
