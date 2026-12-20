@@ -3,7 +3,7 @@ import AuthNavbar from "../../components/AuthNavbar/navbar";
 import { Footer } from "../../components/footer/footer";
 import styles from '../resetPasswordPage/resetPassword.module.css'
 import useAuth from "../../hooks/useAuth";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import toast from "react-hot-toast";
 import { Eye, EyeOff } from "lucide-react";
 const ResetPassword = () => {
@@ -12,6 +12,7 @@ const ResetPassword = () => {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const {token} = useParams();
+    const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
     const [showConPassword, setShowConPassword] = useState(false)
 
@@ -22,9 +23,12 @@ const ResetPassword = () => {
             toast.error("Password do not match");
             return;
         }
-        await resetPassword({token: token, newPassword: password})
-        setPassword('');
-        setConfirmPassword('');
+        const resetSucceeded = await resetPassword({token: token, newPassword: password})
+        if(resetSucceeded){
+            setPassword('');
+            setConfirmPassword('');
+            navigate('/signin', {replace: true});
+        }
     }
     return(
         <div className={styles.appWrapper}>
