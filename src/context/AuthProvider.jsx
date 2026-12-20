@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import AuthContext from "./AuthContext.jsx";
 import fetchWithAuth from "../api/fetchwithAuth.js";
+import {createApiErrorFromResponse} from "../utils/apiError";
 import toast from "react-hot-toast";
 const API_URL = import.meta.env.VITE_API_URL;
 export default function AuthProvider ({children}){
@@ -18,8 +19,8 @@ export default function AuthProvider ({children}){
                 const response = await fetchWithAuth(`${API_URL}/getme`, {credentials: 'include'});
 
                 if(!response.ok){
-                    const data = await response.json();
-                    setError(data.message);
+                    const apiError = await createApiErrorFromResponse(response);
+                    setError(apiError.message);
                     setUser(null);
                     return;
                 }
@@ -38,8 +39,11 @@ export default function AuthProvider ({children}){
     }, []);
 
     const logOut = async() => {
-        await fetch(`${API_URL}/signout`, {method: "POST", credentials: 'include'});
-        setUser(null);
+        try {
+            await fetch(`${API_URL}/signout`, {method: "POST", credentials: 'include'});
+        } finally {
+            setUser(null);
+        }
     }
 
      useEffect(() => {
@@ -61,7 +65,8 @@ export default function AuthProvider ({children}){
             const response = await fetch(`${API_URL}/forgotpassword` ,{method: 'POST', body: newBody, headers: {"Content-type": "application/json"}, credentials: "include"});
             const data = await response.json();
             if (!response.ok) {
-                toast.error(data.message || "Unable to send reset link");
+                const apiError = await createApiErrorFromResponse(response, "Unable to send reset link");
+                toast.error(apiError.message);
                 return false;
             }
             toast.success(data.message);
@@ -81,9 +86,17 @@ export default function AuthProvider ({children}){
             setResetLoading(true);
             const newBody = JSON.stringify({token:token, newPassword: newPassword})
             const response = await fetch(`${API_URL}/resetpassword`, {method: 'POST',  headers: {'Content-Type': "application/json"}, body: newBody, credentials: "include"});
-            toast.success(response.message);
+            const data = await response.json();
+            if (!response.ok) {
+                const apiError = await createApiErrorFromResponse(response);
+                toast.error(apiError.message);
+                return false;
+            }
+            toast.success(data.message || "Password reset successfully");
+            return true;
         }catch(err){
             toast.error(err.message);
+            return false;
         }finally{
             setResetLoading(false)
         }
