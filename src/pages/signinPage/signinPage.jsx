@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import useAuth from "../../hooks/useAuth";
 import SignInForm from "../../components/signInForm/signInForm";
@@ -15,8 +15,31 @@ export default function SignInPage(){
     const [loading, setLoading] = useState(false);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [lockout, setLockout] = useState(null);
     const navigate = useNavigate();
     const {setUser} = useAuth();
+
+    useEffect(() => {
+        if(!lockout?.retryUntil) return;
+
+        const updateCountdown = () => {
+            const remainingSeconds = Math.max(
+                0,
+                Math.ceil((lockout.retryUntil - Date.now()) / 1000)
+            );
+
+            if(remainingSeconds === 0){
+                setLockout(null);
+                return;
+            }
+
+            setLockout(prev => prev ? {...prev, remainingSeconds} : prev);
+        };
+
+        updateCountdown();
+        const timer = window.setInterval(updateCountdown, 1000);
+        return () => window.clearInterval(timer);
+    }, [lockout?.retryUntil]);
 
     const handleSubmit = async(e) => {
         try{
@@ -34,7 +57,23 @@ export default function SignInPage(){
         })
 
         if(!response.ok){
-            throw await createApiErrorFromResponse(response, "Error while signing in");
+            const apiError = await createApiErrorFromResponse(response, "Error while signing in");
+            if(apiError.status === 429 &&
+                (apiError.code === "TOO_MANY_REQUESTS" || apiError.code === "LOGIN_LOCKED")){
+                const retrySeconds = apiError.retryAfter || 1;
+                const retryUntil = Date.now() + (retrySeconds * 1000);
+                setLockout({
+                    scope: apiError.code,
+                    retryUntil,
+                    retryTimestamp: new Date(retryUntil).toLocaleTimeString([], {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit"
+                    }),
+                    remainingSeconds: retrySeconds
+                });
+            }
+            throw apiError;
         }
 
         const data = await response.json();
@@ -61,7 +100,15 @@ export default function SignInPage(){
                         <p className={styles.p}>Please enter your details to sign in.</p>
                     </div>
 
-                <SignInForm email={email} password={password} setEmail={setEmail} setPassword={setPassword} loading={loading} handleSubmit={handleSubmit}/>
+                <SignInForm
+                    email={email}
+                    password={password}
+                    setEmail={setEmail}
+                    setPassword={setPassword}
+                    loading={loading}
+                    handleSubmit={handleSubmit}
+                    lockout={lockout}
+                />
                 </div>
 
 
