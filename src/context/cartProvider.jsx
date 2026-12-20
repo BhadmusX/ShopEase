@@ -1,6 +1,7 @@
 import { useCallback, useEffect,useState } from "react";
 import { cartContext } from "./cartContext.jsx";
 import fetchFromDb from "../utils/fetchFromDb";
+import {ApiError} from "../utils/apiError";
 import useAuth from "../hooks/useAuth";
 import { useNavigate } from "react-router";
 const API_URL = import.meta.env.VITE_API_URL;
@@ -22,6 +23,19 @@ export const CartProvider = ({children}) => {
       return false;
     }
     const productId = String(product.id ?? product.productId ?? product._id);
+    const stockValue = product.stock;
+    const stock = Number(stockValue);
+    const hasStockLimit =
+      stockValue !== undefined &&
+      stockValue !== null &&
+      Number.isFinite(stock);
+    if(hasStockLimit && stock <= 0) {
+      throw new ApiError(`${product.title} is out of stock`, "INSUFFICIENT_STOCK");
+    }
+    const existingItem = cartItems.find(item => String(item.productId?._id || item.productId) === productId);
+    if(hasStockLimit && existingItem && existingItem.qty + qty > stock) {
+      throw new ApiError(`Only ${stock} units of ${product.title} are available`, "INSUFFICIENT_STOCK");
+    }
     setLoadingProductId(productId);
     setError(null);
     try{
@@ -35,13 +49,14 @@ export const CartProvider = ({children}) => {
             price: product.price,
             source: product.source,
             imageUrl: product.imageUrl || product.image,
+            qty,
           })
         });
          setCartItems(prev => {
-          const exist = prev.find(i => String(i.productId) === productId);
+          const exist = prev.find(i => String(i.productId?._id || i.productId) === productId);
           if(exist){
            return prev.map(i => {
-            return String(i.productId) === productId ? {...i, qty: i.qty + qty }: i;
+            return String(i.productId?._id || i.productId) === productId ? {...i, qty: i.qty + qty }: i;
            })
           }
           return [...prev, {...product, productId, qty}];
@@ -84,12 +99,41 @@ export const CartProvider = ({children}) => {
   }, [authLoading, getCartItems, user]);
 
   const checkOut = async () => {
-    const session = await fetchFromDb(`${API_URL}/payment/checkoutsession`, {
-      method: 'POST', 
-      body: JSON.stringify({products: cartItems}),
-      headers: {'Content-Type': "application/json"}
-    });
-    window.location.href = session.url;
+    try {
+      const idempotencyKey = typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random()}`;
+
+      const session = await fetchFromDb(`${API_URL}/payment/checkoutsession`, {
+        method: 'POST',
+        body: JSON.stringify({products: cartItems}),
+        headers: {
+          'Content-Type': "application/json",
+          'Idempotency-Key': idempotencyKey
+        }
+      });
+      await getCartItems();
+      window.dispatchEvent(new Event("products:refresh"));
+      window.location.href = session.url;
+    } catch(err) {
+      await getCartItems();
+      window.dispatchEvent(new Event("products:refresh"));
+
+      if(err.code === "INSUFFICIENT_STOCK") {
+        const match = err.message.match(/(?:^|:\s*)([a-f\d]{24})(?:$|\s)/i);
+        const affectedId = match?.[1];
+        const affectedItem = cartItems.find(item => {
+          const itemId = item.productId?._id || item.productId;
+          return String(itemId) === affectedId || String(item._id) === affectedId;
+        });
+        const affectedName = affectedItem?.title;
+
+        if(affectedName) {
+          err.message = `Insufficient stock for ${affectedName}`;
+        }
+      }
+      throw err;
+    }
   }
 
   const clearCart = async () => {
@@ -106,6 +150,12 @@ export const CartProvider = ({children}) => {
 
   const updateCartQuantity = async (qty, id) => {
     try{
+      const item = cartItems.find(cartItem => cartItem._id === id);
+      const stock = item?.stock ?? item?.productId?.stock;
+      if(Number.isFinite(Number(stock))) {
+        qty = Math.min(qty, Number(stock));
+      }
+      qty = Math.max(1, qty);
       await fetchFromDb(`${API_URL}/cart/update/${id}`, {
         method:'PUT',
         headers: {'Content-Type':"application/json"},
