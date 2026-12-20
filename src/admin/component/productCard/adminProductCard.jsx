@@ -35,6 +35,9 @@ const ProductCard = ({product, removeproduct, toggleFeaturedProduct}) => {
                         <div className={styles.lowerCardRight}>
                             <p className={styles.priceLabel}>Price</p>
                             <h1 className={styles.priceValue}>${product.price}</h1>
+                            <p className={styles.stockLabel}>
+                                Stock: <strong>{product.stock ?? 0}</strong>
+                            </p>
                         </div>
                     </div>
                 </div>
