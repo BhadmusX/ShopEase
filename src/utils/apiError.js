@@ -1,9 +1,10 @@
 export class ApiError extends Error {
-    constructor(message, code = "UNKNOWN_ERROR", status = 0) {
+    constructor(message, code = "UNKNOWN_ERROR", status = 0, retryAfter = null) {
         super(message || "Something went wrong");
         this.name = "ApiError";
         this.code = code || "UNKNOWN_ERROR";
         this.status = status;
+        this.retryAfter = retryAfter;
     }
 }
 
@@ -34,5 +35,12 @@ export const createApiErrorFromResponse = async (
     }
 
     const {message, code} = parseApiErrorPayload(payload, fallbackMessage);
-    return new ApiError(message, code, response.status);
+    const retryAfterHeader = response.headers.get("Retry-After");
+    const retryAfter = retryAfterHeader ? Number(retryAfterHeader) : null;
+    return new ApiError(
+        message,
+        code,
+        response.status,
+        Number.isFinite(retryAfter) ? retryAfter : null
+    );
 };
