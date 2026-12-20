@@ -11,10 +11,18 @@ export default function ProductCard({ product }) {
     const {addtocart, loadingProductId, carterror} = useCart();
     const {addToWish, removeFromWish, wishListIds, setWishListIds} = useWish();
     const productId = product._id || product.id;
+    const stockValue = product.stock;
+    const stock = Number(stockValue);
+    const hasStockLimit =
+        stockValue !== undefined &&
+        stockValue !== null &&
+        Number.isFinite(stock);
+    const isOutOfStock = hasStockLimit && stock <= 0;
+    const maxQty = hasStockLimit ? stock : Number.MAX_SAFE_INTEGER;
 
     const isWishListed = wishListIds.has(productId);
 
-    const increment = () => setQty((prev) => prev + 1);
+    const increment = () => setQty((prev) => Math.min(maxQty, prev + 1));
     const decrement = () => setQty((prev) => Math.max(1, prev - 1));
 
     const handleAddToCart = async () => {
@@ -61,13 +69,16 @@ export default function ProductCard({ product }) {
                 <div className={styles.info}> 
                      <p className={styles.text}>{product.title}</p>
                 <p className={styles.price}>${product.price}</p>
+                     <p className={`${styles.stock} ${isOutOfStock ? styles.outOfStock : ""}`}>
+                         {isOutOfStock ? "Out of stock" : hasStockLimit ? `${stock} in stock` : "In stock"}
+                     </p>
                 <div className={styles.btnContainer}>
-                    <button className={styles.btn} type="button" onClick={decrement}><Minus size={20}/></button>
-                    <input className={styles.input} type="number" value={qty} min={1} onChange={(e) => setQty(Math.max(1, Number(e.target.value)))}/>
-                    <button className={styles.btn} type="button" onClick={increment}><Plus size={20}/></button>
+                         <button className={styles.btn} type="button" onClick={decrement} disabled={isOutOfStock}><Minus size={20}/></button>
+                         <input className={styles.input} type="number" value={qty} min={1} max={maxQty} disabled={isOutOfStock} onChange={(e) => setQty(Math.min(maxQty, Math.max(1, Number(e.target.value) || 1)))}/>
+                         <button className={styles.btn} type="button" onClick={increment} disabled={isOutOfStock || qty >= maxQty}><Plus size={20}/></button>
                 </div>
                 <div className={styles.addbtnContainer}>
-                    <button className={styles.addbtn} onClick={handleAddToCart} disabled={loadingProductId === productId}><ShoppingCart size={20}/>{loadingProductId === productId ? "Adding" : "Add"}</button> 
+                         <button className={styles.addbtn} onClick={handleAddToCart} disabled={isOutOfStock || loadingProductId === productId}><ShoppingCart size={20}/>{loadingProductId === productId ? "Adding" : isOutOfStock ? "Out of stock" : "Add"}</button> 
                     <div className={styles.wishIconContainer}><Heart className={isWishListed? styles.filledHeart : styles.heart} size={30} onClick={handleAddToWish}/> </div>
                 </div>
                 </div>

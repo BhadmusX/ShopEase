@@ -110,3 +110,8 @@
     font-size: clamp(1.1rem, 3vw, 1.6rem);
     font-weight: 500;
 }
+.stockLabel{
+    font-family: sans-serif;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    color: #005236;
+}
