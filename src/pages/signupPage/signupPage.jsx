@@ -5,6 +5,7 @@ import SignUpForm from "../../components/signUpForm/signUpForm";
 import { Footer } from "../../components/footer/footer";
 import styles from '../signupPage/signupPage.module.css';
 import imageWrapper from "../../assert/ImageWrapper.jpg";
+import {createApiErrorFromResponse} from "../../utils/apiError";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -31,8 +32,8 @@ export default function SignUpPage(){
         });
 
         if(!response.ok){
-            const data = await response.json();
-            setError(data.message || "Something went wrong");
+            const apiError = await createApiErrorFromResponse(response);
+            setError(apiError.message);
             return;
         }
 

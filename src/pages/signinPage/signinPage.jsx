@@ -6,6 +6,7 @@ import AuthNavbar from "../../components/AuthNavbar/navbar";
 import { Footer } from "../../components/footer/footer";
 import styles from '../signinPage/signinPage.module.css'
 import toast from "react-hot-toast";
+import {createApiErrorFromResponse} from "../../utils/apiError";
 import imageWrapper from "../../assert/ImageWrapper.jpg";
 import { Sparkle } from "lucide-react";
 const API_URL = import.meta.env.VITE_API_URL;
@@ -33,8 +34,7 @@ export default function SignInPage(){
         })
 
         if(!response.ok){
-            const data = await response.json();
-            throw Error(data.message || 'Error while signing in');
+            throw await createApiErrorFromResponse(response, "Error while signing in");
         }
 
         const data = await response.json();
