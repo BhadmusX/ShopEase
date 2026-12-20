@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import fetchFromDb from "../utils/fetchFromDb";
 import toast from "react-hot-toast";
 const API_URL = import.meta.env.VITE_API_URL;
@@ -28,6 +28,12 @@ const useFetchproduct = (categories) => {
             }
     }
 , []);
+
+useEffect(() => {
+    const refreshProducts = () => fetchproduct();
+    window.addEventListener("products:refresh", refreshProducts);
+    return () => window.removeEventListener("products:refresh", refreshProducts);
+}, [fetchproduct]);
 
 const removeproduct = async (id) => {
     try{
