@@ -80,6 +80,7 @@
   font-size: clamp(1rem, 3vw, 1.5rem);
   font-weight: 600;
   transition: #005236 0.2s;
+  font-family: sans-serif;
 }
 .spinnerContainer{
     display: flex;
