@@ -1,5 +1,6 @@
 import { createBrowserRouter, Outlet } from "react-router";
-import { Toaster } from "react-hot-toast";
+import { Toaster, toast } from "react-hot-toast";
+import { useEffect } from "react";
 import AuthProvider from "../context/AuthProvider.jsx";
 import { CartProvider } from "../context/cartProvider.jsx";
 import WishProvider from "../context/wishprovider.jsx";
@@ -23,16 +24,27 @@ import ResetPassword from "../pages/resetPasswordPage/resetPassword.jsx";
 import AdminOrderPage from "../admin/pages/orderPage/orderPage.jsx";
 import OrderPage from "../pages/orderPage/orderPage.jsx";
 
-const RootLayout = () => (
-    <AuthProvider>
-        <CartProvider>
-            <WishProvider>
-                <Toaster position="top-right" />
-                <Outlet />
-            </WishProvider>
-        </CartProvider>
-    </AuthProvider>
-);
+const RootLayout = () => {
+    useEffect(() => {
+        const handleOffline = () => {
+            toast.error("You're offline. Check your connection and try again.");
+        };
+        if (!navigator.onLine) handleOffline();
+        window.addEventListener("offline", handleOffline);
+        return () => window.removeEventListener("offline", handleOffline);
+    }, []);
+
+    return (
+        <AuthProvider>
+            <CartProvider>
+                <WishProvider>
+                    <Toaster position="top-right" toastOptions={{style: {fontFamily: '"Space Grotesk", sans-serif'}}} />
+                    <Outlet />
+                </WishProvider>
+            </CartProvider>
+        </AuthProvider>
+    );
+};
 
 const router = createBrowserRouter([
 
