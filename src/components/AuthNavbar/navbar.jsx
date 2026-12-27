@@ -4,7 +4,7 @@ import { MoveRightIcon } from "lucide-react";
 export default function AuthNavbar({backTo, backToLabel, backToIcon}){
     return(
         <div className={styles.navContainer}>
-            <h1 className={styles.appname}>ShopEase</h1>
+            <p className={styles.appname}>ShopEase</p>
             <Link to={backTo} className={styles.navLink}>{backToLabel} <MoveRightIcon/></Link>
         </div>
     )
