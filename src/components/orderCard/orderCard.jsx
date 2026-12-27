@@ -1,6 +1,7 @@
 import formatCurrency from '../../utils/formatCurrency';
 import styles from '../orderCard/orderCard.module.css';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router';
 const OrderCard = ({order}) => {
     const formattedOrderDate = new Date(order.createdAt).toLocaleDateString('en-US', {
     year: 'numeric',
@@ -37,7 +38,9 @@ const OrderCard = ({order}) => {
                     <h1>{formatCurrency(order.totalAmount)}</h1>
                 </div>
 
-                <button>View details <ArrowRight size={15}/></button>
+                <Link className={styles.detailsLink} to={`/orders/${order._id}`}>
+                    View details <ArrowRight size={15}/>
+                </Link>
             </div>
         </div>
     )
