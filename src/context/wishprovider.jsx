@@ -11,7 +11,7 @@ const WishProvider = ({children}) => {
     const [wishListError, setWishListError] = useState(null);
     const [wishError, setWishError] = useState(null);
     const [wishData, setWishData] = useState([]);
-    const [wishLoading, setLoading] = useState(false);
+    const [wishLoading, setLoading] = useState(true);
     const [wishListIds, setWishListIds] = useState(new Set());
     const navigate = useNavigate();
 
@@ -34,7 +34,7 @@ const WishProvider = ({children}) => {
         return response;
       }catch(err){
         setWishError(err);
-        setWishData(null);
+        setWishData([]);
         throw err;
       }finally{
         wishListRequest = null;
@@ -43,18 +43,29 @@ const WishProvider = ({children}) => {
     }, []);
 
     useEffect(() => {
-        if (authLoading || !user) {
+        if (authLoading) {
+          return;
+        }
+        if (!user) {
           setWishData([]);
           setWishListIds(new Set());
+          setLoading(false);
           return;
         }
             async function loadWishList() {
-                const wishList = await getWishList();
-                const ids = wishList.map(favorite => {
-                  const productId = favorite.productId?._id ?? favorite.productId;
-                  return String(productId);
-                });
-                setWishListIds(new Set(ids));
+                try {
+                  const wishList = await getWishList();
+                  const ids = wishList.map(favorite => {
+                    const productId = favorite.productId?._id ?? favorite.productId;
+                    return String(productId);
+                  });
+                  setWishListIds(new Set(ids));
+                } catch(err) {
+                  setWishError(err);
+                  toast.error(err.code === "NETWORK_ERROR"
+                    ? "You're offline. Check your connection and try again."
+                    : "Wishlist could not load. Check your connection and try again.");
+                }
             }
             loadWishList();
           }, [authLoading, getWishList, user]);
