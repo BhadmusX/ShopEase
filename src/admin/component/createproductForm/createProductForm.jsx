@@ -1,5 +1,19 @@
 import { useEffect, useMemo, useState } from "react"
 import styles from '../createproductForm/createProductForm.module.css'
+import { PRODUCT_CATEGORIES } from '../../../constants/productCategories.js'
+
+const CATEGORY_LABELS = {
+    "men's clothing": "Men's Clothing",
+    "women's clothing": "Women's Clothing",
+    jewelery: "Jewelery",
+    "bags and accessories": "Bags and Accessories",
+    "home and kitchen": "Home and Kitchen",
+    "beauty and personal care": "Beauty and Personal Care",
+    "sports and fitness": "Sports and Fitness",
+    "books and stationery": "Books and Stationery",
+    "toys and games": "Toys and Games",
+};
+
 const CreateproductForm = ({
     initialValues = {},
     onSubmit,
@@ -9,7 +23,7 @@ const CreateproductForm = ({
     const [title, setTitle] = useState(initialValues.title || "");
     const [price, setPrice] = useState(initialValues.price || "");
     const [stock, setStock] = useState(initialValues.stock ?? 0);
-    const [category, setCategory] = useState(initialValues.category || "clothing");
+    const [category, setCategory] = useState(initialValues.category || "electronics");
     const [imageUrl, setImageUrl] = useState(null);
     const [loading, setLoading] = useState(false);
 
@@ -71,18 +85,11 @@ const CreateproductForm = ({
                    value={category}
                    className={styles.select}
                    onChange={(e) => setCategory(e.target.value)}>
-                    <option value="electronics">Electronics</option>
-                    <option value="jewelery">Jewelery</option>
-                    <option value="men's clothing">Men&apos;s Clothing</option>
-                    <option value="women's clothing">Women&apos;s Clothing</option>
-                    <option value="shoes">Shoes</option>
-                    <option value="bags and accessories">Bags and Accessories</option>
-                    <option value="home and kitchen">Home and Kitchen</option>
-                    <option value="beauty and personal care">Beauty and Personal Care</option>
-                    <option value="sports and fitness">Sports and Fitness</option>
-                    <option value="books and stationery">Books and Stationery</option>
-                    <option value="toys and games">Toys and Games</option>
-                    <option value="groceries">Groceries</option>
+                    {PRODUCT_CATEGORIES.map(categoryOption => (
+                        <option key={categoryOption} value={categoryOption}>
+                            {CATEGORY_LABELS[categoryOption] || categoryOption.charAt(0).toUpperCase() + categoryOption.slice(1)}
+                        </option>
+                    ))}
                    </select>
                 </label>
 

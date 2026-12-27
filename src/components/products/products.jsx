@@ -3,6 +3,7 @@ import ProductCard from "../productCard/productCard.jsx";
 import useFetchProducts from '../../hooks/useFetchproducts.jsx';
 import { useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
+import { PRODUCT_CATEGORIES } from '../../constants/productCategories.js';
 
 const PAGE_SIZE = 20;
 
@@ -20,7 +21,7 @@ export default function Products() {
       : Array.isArray(productData?.product)
         ? productData.product
         : [];
-  const categories = ["all", "clothing", "glasses", "watches", "shoes"];
+  const categories = ["all", ...PRODUCT_CATEGORIES];
 
   useEffect(() => {
     fetchProduct({page, sort, category: activeCategory, search});

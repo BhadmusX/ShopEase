@@ -5,9 +5,10 @@ import styles from '../productsPage/productsPage.module.css'
 import { Link } from "react-router";
 import { Plus } from "lucide-react";
 import ProductFilter from "../../component/productFilter/productFilter";
+import { PRODUCT_CATEGORIES } from "../../../constants/productCategories.js";
 
 const ProductsPage = () => {
-    const categories = ["all", "clothing", "glasses", "watches", "shoes"];
+    const categories = ["all", ...PRODUCT_CATEGORIES];
 const {
     fetchproduct,
     loading,
