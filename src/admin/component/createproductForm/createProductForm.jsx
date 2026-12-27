@@ -71,10 +71,18 @@ const CreateproductForm = ({
                    value={category}
                    className={styles.select}
                    onChange={(e) => setCategory(e.target.value)}>
-                    <option value="clothing" >Clothing</option>
-                    <option value="glasses">Glasses</option>
-                    <option value="watches">Watches</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="jewelery">Jewelery</option>
+                    <option value="men's clothing">Men&apos;s Clothing</option>
+                    <option value="women's clothing">Women&apos;s Clothing</option>
                     <option value="shoes">Shoes</option>
+                    <option value="bags and accessories">Bags and Accessories</option>
+                    <option value="home and kitchen">Home and Kitchen</option>
+                    <option value="beauty and personal care">Beauty and Personal Care</option>
+                    <option value="sports and fitness">Sports and Fitness</option>
+                    <option value="books and stationery">Books and Stationery</option>
+                    <option value="toys and games">Toys and Games</option>
+                    <option value="groceries">Groceries</option>
                    </select>
                 </label>
 
