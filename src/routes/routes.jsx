@@ -23,6 +23,7 @@ import ForgotPassword from "../pages/forgotPasswordPage/forgotPassword.jsx";
 import ResetPassword from "../pages/resetPasswordPage/resetPassword.jsx";
 import AdminOrderPage from "../admin/pages/orderPage/orderPage.jsx";
 import OrderPage from "../pages/orderPage/orderPage.jsx";
+import OrderDetailPage from "../pages/orderDetailPage/orderDetailPage.jsx";
 
 const RootLayout = () => {
     useEffect(() => {
@@ -97,6 +98,10 @@ const router = createBrowserRouter([
     }, 
     {path: "orders",
         element: <OrderPage/>
+    },
+    {
+        path: "orders/:id",
+        element: <OrderDetailPage/>
     }
         ]
     },
