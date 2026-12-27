@@ -13,7 +13,7 @@ const OrderCard = ({order}) => {
 
             <div className={styles.topCard}>
                 <div className={styles.orderDetails}>
-                    <h1>{order.orderId}</h1>
+                    <h1>{order?.orderId}</h1>
                     <p>{formattedOrderDate}</p>
                 </div>
 
@@ -23,11 +23,11 @@ const OrderCard = ({order}) => {
             </div>
 
             <div className={styles.middleCard}>
-                <div ><img className={styles.productImage} src={order.products[0].imageUrl} alt="Product image" /></div>
+                <div ><img className={styles.productImage} src={order.products?.[0]?.imageUrl || '/placeholder.png'} alt="Product image" /></div>
 
                 <div className={styles.orderDetails}>
-                    <h1>{order.products[0].title}</h1>
-                    <div><p>{order.products.length} items</p></div>
+                    <h1>{order.products?.[0]?.title}</h1>
+                    <div><p>{order.products?.length} items</p></div>
                 </div>
             </div>
 
