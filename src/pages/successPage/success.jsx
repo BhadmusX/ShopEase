@@ -13,7 +13,6 @@ const SucessPage = () => {
     const [searchParams] = useSearchParams();
     const sessionId = searchParams.get('session_id');
     const [status, setStatus] = useState('loading');
-    const [errorCode, setErrorCode] = useState(null);
     const [orderInfo, setOrderInfo] = useState(null);
     const [alreadyProcessed, setAlreadyProcessed] = useState(false);
     const hasConfrimed = useRef(false);
@@ -48,7 +47,6 @@ const SucessPage = () => {
                 window.dispatchEvent(new Event("products:refresh"));
             }catch(err){
                 console.log(err);
-                setErrorCode(err.code || "CONFIRMATION_FAILED");
                 setStatus('error');
                 await getCartItems();
                 window.dispatchEvent(new Event("products:refresh"));
@@ -58,30 +56,25 @@ const SucessPage = () => {
         if(sessionId){
             confirmOrder();
         }else{
-            setErrorCode("MISSING_SESSION");
             setStatus('error');
         }
     }, [sessionId, clearCart, getCartItems]);
-    if(status === 'loading') return <div className={styles.confirmOrder}><div className={styles.spinnerContainer}><div className={styles.spinner}></div></div>
+    if(status === 'loading') return <div className={`${styles.confirmOrder} customerScope`}><div className={styles.spinnerContainer}><div className={styles.spinner}></div></div>
     <p className={styles.confirmOrderText}>Confirming your order</p></div>
     if(status === "error"){
-        const isPaymentIncomplete = errorCode === "PAYMENT_NOT_COMPLETED";
         return (
-            <div className={styles.appWrapper}>
+            <div className={`${styles.appWrapper} customerScope`}>
                 <Navbar/>
                 <main className={styles.main}>
                     <div className={styles.paymentError}>
-                        <h1 className={styles.paymentErrorText}>
-                            {isPaymentIncomplete ? "Payment not completed" : "Something went wrong confirming your payment"}
+                        <h1 className={`${styles.paymentErrorText} customerHeading`}>
+                            Payment failed
                         </h1>
                         <p className={styles.paymentErrorDescription}>
-                            {isPaymentIncomplete
-                                ? "No order was created because this payment has not completed."
-                                : "Please return to your cart and try checkout again."}
+                            Return to your cart and try again.
                         </p>
                         <div className={styles.btnContainer}>
-                            <Link to="/cart" className={styles.trackOrder}>Return to cart</Link>
-                            <Link to="/shop" className={styles.shopLink}>Continue shopping <MoveRight size={20}/></Link>
+                            <Link to="/cart" className={styles.trackOrder}>Try again</Link>
                         </div>
                     </div>
                 </main>
@@ -90,7 +83,7 @@ const SucessPage = () => {
         );
     }
     return (
-        <div className={styles.appWrapper}>
+        <div className={`${styles.appWrapper} customerScope`}>
             <Navbar/>
              <div className={styles.main}>
                 <div className={styles.paymentSuccessCard}>
@@ -98,7 +91,7 @@ const SucessPage = () => {
                         <CheckCircle2 size={40}  color="#005236"/>
                     </div>
                      <div className={styles.text}>
-                        <h1>payment Successful!</h1> 
+                        <h1 className="customerHeading">payment Successful!</h1> 
                         <p>Thank you for your purchase.</p>
                     </div>
                     {orderInfo && (

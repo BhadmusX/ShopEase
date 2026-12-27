@@ -15,12 +15,12 @@ const ForgotPassword = () => {
         if (sent) setEmail('');
     }
     return(
-        <div className={styles.appWrapper}>
+        <div className={`${styles.appWrapper} customerScope`}>
             <AuthNavbar backTo="/signin" backToLabel={"Login"}/>
 
             <div className={styles.main}>
                 <div className={styles.header}>
-                    <h1>Reset Password</h1>
+                    <h1 className="customerHeading">Reset Password</h1>
                 </div>
 
                 <div className={styles.formContainer}>

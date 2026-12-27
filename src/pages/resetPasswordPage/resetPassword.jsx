@@ -42,11 +42,11 @@ const ResetPassword = () => {
         }
     }
     return(
-        <div className={styles.appWrapper}>
+        <div className={`${styles.appWrapper} customerScope`}>
             <AuthNavbar backTo="/signin" backToLabel={"Login"}/>
             <div className={styles.main}>
                 <div className={styles.header}>
-                    <h1>Set a new Password</h1>
+                    <h1 className="customerHeading">Set a new Password</h1>
                     <p>Choose a new password for your account.</p>
                 </div>
 

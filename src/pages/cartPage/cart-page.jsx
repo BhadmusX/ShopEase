@@ -7,11 +7,11 @@ import styles from '../cartPage/cartPage.module.css'
 export function CartPage(){
     const {cartItems} = useCart();
     return(
-          <div className={styles.appWrapper}>
+          <div className={`${styles.appWrapper} customerScope`}>
             <Navbar/>
             <main className={styles.main}>
                  {cartItems.length === 0 ? <EmptyCart/> :  <div className={styles.container}>
-                             <h1 className={styles.text}>Your Shopping Cart</h1>
+                             <h1 className={`${styles.text} customerHeading`}>Your Shopping Cart</h1>
                              <Cart/>
                              </div>
     }

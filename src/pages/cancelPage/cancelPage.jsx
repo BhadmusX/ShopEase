@@ -14,7 +14,7 @@ const CancelPage = () => {
     }, [getCartItems]);
 
     return (
-        <div className={styles.appWrapper}>
+        <div className={`${styles.appWrapper} customerScope`}>
             <Navbar />
             <main className={styles.main}>
                 <div className={styles.card}>
@@ -22,7 +22,7 @@ const CancelPage = () => {
                         <RotateCcw size={34} />
                     </div>
                     <div className={styles.text}>
-                        <h1>Checkout cancelled</h1>
+                        <h1 className="customerHeading">Checkout cancelled</h1>
                         <p>Your payment was cancelled. The items in your cart are still saved.</p>
                     </div>
                     <div className={styles.actions}>

@@ -4,7 +4,7 @@ import { Footer } from "../../components/footer/footer";
 import styles from '../shopPage/shopPage.module.css'
 export default function ShopPage (){
     return(
-        <div className={styles.appWrapper}>
+        <div className={`${styles.appWrapper} customerScope`}>
              <Navbar/>
              <main className={styles.main}>
                  <Products/>
