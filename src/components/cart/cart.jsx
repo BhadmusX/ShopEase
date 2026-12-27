@@ -1,12 +1,12 @@
+import { useState } from "react";
 import { useCart } from "../../hooks/useCart.js"
 import { Trash, Plus, Minus } from "lucide-react";
 import styles from '../cart/cart.module.css'
 import { Link } from "react-router";
-import toast from "react-hot-toast";
 
 export function Cart(){
     const {cartItems, removeCartItem, checkOut, updateCartQuantity} = useCart();
-
+    const [checkoutError, setCheckoutError] = useState("");
 
 
     const subtotal = (item) => {
@@ -19,10 +19,17 @@ export function Cart(){
     }
 
     const checkOutItems = async () => {
+        setCheckoutError("");
         try {
             await checkOut();
         } catch(err) {
-            toast.error(err.message || "Unable to start checkout");
+            if(err.code === "INSUFFICIENT_STOCK"){
+                setCheckoutError("Not enough stock. Update the quantity and try again.");
+            }else if(err.code === "NETWORK_ERROR"){
+                setCheckoutError("You're offline. Check your connection and try again.");
+            }else{
+                setCheckoutError("Payment failed. Try again.");
+            }
         }
     }
 
@@ -53,10 +60,10 @@ export function Cart(){
                             <div className={styles.productDetails}>
                                 <img className={styles.productImage} src={item.imageUrl || item.image} alt={item.title} />
                                 <div className={styles.productInfo}>
-                                    <h1 className={styles.title}>{item.title}</h1>
+                                    <p className={styles.title}>{item.title}</p>
                                     {hasStockLimit && (
                                         <p className={styles.stockText}>
-                                            {availableStock === 0 ? "Out of stock" : `${availableStock} in stock`}
+                                            {availableStock === 0 ? "Sold out" : `${availableStock} in stock`}
                                         </p>
                                     )}
 
@@ -103,7 +110,7 @@ export function Cart(){
             </div>
 
             <div className={styles.checkoutCard}>
-                <h1 className={styles.orderSummary}>Order Summary</h1>
+                <h1 className={`${styles.orderSummary} customerHeading`}>Order Summary</h1>
 
                 <div className={styles.subtotalTextContainer}>
                     <p>subtotal ({cartItems.length} items)</p> 
@@ -121,7 +128,7 @@ export function Cart(){
                 </div>
 
                 <div className={styles.total}>
-                    <h1 className={styles.totalText}>
+                    <h1 className={`${styles.totalText} customerHeading`}>
                         Total
                     </h1> 
 
@@ -131,16 +138,18 @@ export function Cart(){
                 </div>
 
                 <div className={styles.checkoutBtnContainer}>
+                    {checkoutError && <p className={styles.checkoutError} role="alert">{checkoutError}</p>}
                     <button 
                     className={styles.checkoutBtn} 
                     onClick={checkOutItems}
+                    type="button"
                     disabled={
                         cartItems.length === 0 ||
                         cartItems.some(item => {
                             const stock = item.stock ?? item.productId?.stock;
                             return Number.isFinite(Number(stock)) && Number(stock) <= 0;
                         })
-                    }>Proceed to Checkout</button>
+                    }>{checkoutError ? "Try again" : "Proceed to Checkout"}</button>
 
                     <Link to="/shop" className={styles.continueShopping}>Continue Shopping</Link>
                 </div>
