@@ -2,7 +2,7 @@ import styles from '../footer/footer.module.css'
 export function Footer() {
     return(
         <div className={styles.container}>
-            <h1 className={styles.appname}>ShopEase</h1>
+            <p className={styles.appname}>ShopEase</p>
             <div className={styles.footerInfo}>
                 <p>Privacy Policy</p>
                 <p>Terms of service</p>

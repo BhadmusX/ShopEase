@@ -28,7 +28,7 @@ export const Navbar = () => {
    
     return(
         <div className={styles.navbarContainer}>
-            <h1 className={styles.appname}>ShopEase</h1>
+            <p className={styles.appname}>ShopEase</p>
 
             <div className={styles.navContainer}>
                 <div className={styles.navIcons}>
