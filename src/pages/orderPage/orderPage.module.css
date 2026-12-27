@@ -7,30 +7,65 @@
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 20px;
+    padding: var(--space-5);
 }
 .header{
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--space-5);
     font-family: sans-serif;
 }
 .topHeader{
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: var(--space-1);
 }
 .topHeader h1{
-    font-size: clamp(1.7rem, 4vw, 2rem);
+    font-size: var(--font-size-heading);
 }
 .topHeader p{
-    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    font-size: var(--font-size-lg);
 }
 .orderContainer{
-    padding-top: 30px ;
+    padding-top: var(--space-8);
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: var(--space-4);
+}
+.bottomHeader{
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+.statusFilter{
+    min-width: 0;
+    width: 100%;
+}
+.sortControl{
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    color: #005236;
+    font-size: var(--font-size-sm);
+}
+.sortControl select{
+    min-height: var(--size-control-height);
+    border: 1px solid #A3ABC4;
+    border-radius: var(--radius-md);
+    background-color: white;
+    color: #07120d;
+    padding: var(--space-2) var(--space-3);
+}
+.bottomHeader button{
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-4);
+    font-size: var(--font-size-sm);
+}
+.bottomHeader button span{
+    width: var(--size-filter-count);
+    height: var(--size-filter-count);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-xs);
 }
 
 .spinnerContainer{
@@ -39,15 +74,70 @@
     flex-direction: column;
     justify-content: center;
     flex: 1;
+    gap: var(--space-3);
 }
 .spinner {
-  width: 40px;
-  height: 40px;
+  width: var(--size-spinner);
+  height: var(--size-spinner);
   border: 4px solid rgb(222, 222, 222);
   border-top: 4px solid #005236;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
-  margin: 60px auto;
+  margin: var(--space-12) auto;
+}
+.state{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    margin: auto;
+    padding: var(--space-12) var(--space-5);
+    color: #005236;
+    text-align: center;
+}
+.retryButton{
+    border: 0;
+    border-radius: var(--radius-md);
+    background-color: #005236;
+    color: white;
+    padding: var(--space-2) var(--space-4);
+    cursor: pointer;
+}
+.pagination{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-5) 0;
+    color: #005236;
+    font-size: var(--font-size-sm);
+}
+.pagination button{
+    min-height: var(--size-control-height);
+    border: 1px solid #005236;
+    border-radius: var(--radius-md);
+    background-color: white;
+    color: #005236;
+    padding: var(--space-2) var(--space-4);
+    cursor: pointer;
+}
+.pagination button:disabled{
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+@media (min-width: 768px){
+    .bottomHeader{
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+    .statusFilter{
+        flex: 1;
+    }
+    .sortControl{
+        min-width: var(--size-filter-control-min);
+    }
 }
 @keyframes spin {
   from {

@@ -10,6 +10,7 @@ const useFetchOrders = (categories) => {
     const [activeCategory, setActiveCategory] = useState("all");
     const [userOrders, setUserOrders] = useState([]);
     const [userLoading, setUserLoading] = useState(true);
+    const [userError, setUserError] = useState(null);
 
     const fetchOrders = useCallback(async() => {
         try{
@@ -38,13 +39,18 @@ const useFetchOrders = (categories) => {
     };
 
     const fetchUserOrders = useCallback(
-    async () => {
+    async (sort = "createdAt_desc", page = 1) => {
         try{
             setUserLoading(true);
-            const response = await fetchFromDb(`${API_URL}/orders/user/get`, {method: "GET"});
+        setUserError(null);
+            const params = new URLSearchParams({sort, page: String(page)});
+            const response = await fetchFromDb(`${API_URL}/orders/user/get?${params}`, {method: "GET"});
             setUserOrders(response);
         }catch(err){
-            toast.error(err.message);
+        setUserError(err);
+        toast.error(err.code === "NETWORK_ERROR"
+            ? "You're offline. Check your connection and try again."
+            : "Orders could not load. Check your connection and try again.");
         }finally{
             setUserLoading(false);
         }
@@ -74,7 +80,7 @@ const useFetchOrders = (categories) => {
         return activeCategory === "all" ? userOrders : userOrders.filter(i => i.status === activeCategory);
     }, [activeCategory, userOrders]);
 
-    return {adminLoading, adminOrders, fetchOrders, filteredOrders, activeCategory, setActiveCategory, updateOrderStatus, filteredUsersOrders, fetchUserOrders, categoryCount, caategoryAdminCount, setUserLoading, userLoading};
+    return {adminLoading, adminOrders, fetchOrders, filteredOrders, activeCategory, setActiveCategory, updateOrderStatus, filteredUsersOrders, fetchUserOrders, categoryCount, caategoryAdminCount, setUserLoading, userLoading, userError};
 }
 
 export default useFetchOrders;
