@@ -48,7 +48,10 @@ export default function AuthProvider ({children}){
 
      useEffect(() => {
         function handleSessionExpired() {
-            logOut();
+            toast.error("Your session expired. Sign in again.");
+            logOut().catch(() => {
+                toast.error("You're offline. Check your connection and try again.");
+            });
         }
 
         window.addEventListener('auth:session-expired', handleSessionExpired);
