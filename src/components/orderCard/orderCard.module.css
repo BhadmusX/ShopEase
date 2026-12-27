@@ -128,3 +128,16 @@
 	align-items: center;
 	gap: var(--space-1);
 }
+
+.detailsLink{
+	text-decoration: none;
+	border-radius: var(--radius-md);
+	background-color:#BFDCC6;
+	color: #005236;
+	padding: var(--space-1) var(--space-2);
+	font-size: var(--font-size-base);
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: var(--space-1);
+}
