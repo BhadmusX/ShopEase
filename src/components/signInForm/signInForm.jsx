@@ -9,13 +9,17 @@ export default function SignInForm({
     setEmail,
     setPassword,
     loading,
-    lockout
+    lockout,
+    fieldErrors,
+    formError,
+    setFieldErrors,
+    setFormError
 }){
     const [showPassword, setShowPassword] = useState(false);
     const isLocked = Boolean(lockout?.remainingSeconds);
     return(
              <div className={styles.formContainer}>
-            <form onSubmit={(e) => handleSubmit(e)}>
+            <form noValidate onSubmit={(e) => handleSubmit(e)}>
                 <div className={styles.labelContainer}>
 
                 <label htmlFor="email">
@@ -24,7 +28,14 @@ export default function SignInForm({
                     id="email"
                     value={email}
                     placeholder='name@example.com'
-                    onChange={(e) => setEmail(e.target.value)} />
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    aria-describedby={fieldErrors.email ? "signin-email-error" : undefined}
+                    onChange={(e) => {
+                        setEmail(e.target.value);
+                        setFieldErrors(prev => ({...prev, email: ''}));
+                        setFormError('');
+                    }} />
+                    {fieldErrors.email && <span className={styles.fieldError} id="signin-email-error">{fieldErrors.email}</span>}
                 </label>
 
                 <label htmlFor="password">
@@ -35,23 +46,26 @@ export default function SignInForm({
                     id="password"
                     value={password}
                     placeholder='Password'
-                    onChange={(e) => setPassword(e.target.value)} />
+                    aria-invalid={Boolean(fieldErrors.password)}
+                    aria-describedby={fieldErrors.password ? "signin-password-error" : undefined}
+                    onChange={(e) => {
+                        setPassword(e.target.value);
+                        setFieldErrors(prev => ({...prev, password: ''}));
+                        setFormError('');
+                    }} />
                     <button type="button" onClick={() => setShowPassword(prev => !prev)}>{showPassword ? <Eye size={20}/> : <EyeOff size={20}/>}</button>
                     </div>
+                    {fieldErrors.password && <span className={styles.fieldError} id="signin-password-error">{fieldErrors.password}</span>}
                 </label>
                 <Link className={styles.forgotPassword} to="/forgotpassword">Forgot password?</Link>
 
                 <div>
                     {lockout && (
                         <div className={styles.lockoutMessage} role="alert">
-                            {lockout.scope === "LOGIN_LOCKED"
-                                ? "Your email is temporarily locked."
-                                : "Your IP is temporarily locked."}
-                            {" "}Retry {lockout.remainingSeconds > 0
-                                ? `in ${lockout.remainingSeconds}s`
-                                : `at ${lockout.retryTimestamp}`}
+                            Too many attempts. Try again in {lockout.remainingSeconds}s.
                         </div>
                     )}
+                    {formError && !lockout && <p className={styles.fieldError} role="alert">{formError}</p>}
                     <button type="submit" className={styles.signinbtn} disabled={loading || isLocked}>
                         {loading
                             ? "Signing In"

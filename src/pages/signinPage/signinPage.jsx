@@ -16,6 +16,8 @@ export default function SignInPage(){
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [lockout, setLockout] = useState(null);
+    const [fieldErrors, setFieldErrors] = useState({});
+    const [formError, setFormError] = useState('');
     const navigate = useNavigate();
     const {setUser} = useAuth();
 
@@ -42,9 +44,22 @@ export default function SignInPage(){
     }, [lockout?.retryUntil]);
 
     const handleSubmit = async(e) => {
+        e.preventDefault();
+        const nextErrors = {};
+        if(!email.trim()){
+            nextErrors.email = "Enter your email.";
+        }else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+            nextErrors.email = "Enter a valid email address.";
+        }
+        if(!password){
+            nextErrors.password = "Enter your password.";
+        }
+        setFieldErrors(nextErrors);
+        setFormError('');
+        if(Object.keys(nextErrors).length > 0) return;
+
         try{
             setLoading(true);
-        e.preventDefault();
 
         const payload = {email, password}
         const response = await fetch(`${API_URL}/signin`, {
@@ -82,7 +97,13 @@ export default function SignInPage(){
 
         navigate('/', {replace: true});
         }catch(err){
-            toast.error(err.message);
+            if(err.code === "INVALID_CREDENTIALS"){
+                setFormError("Email or password is incorrect. Check your details and try again.");
+            }else if(err.code === "TOO_MANY_REQUESTS" || err.code === "LOGIN_LOCKED"){
+                setFormError("Too many attempts. Try again when the timer ends.");
+            }else{
+                setFormError("Could not sign in. Check your connection and try again.");
+            }
             setUser(null); 
         }finally{
             setLoading(false);
@@ -90,13 +111,13 @@ export default function SignInPage(){
     }
 
     return(
-         <div className={styles.container}>
+         <div className={`${styles.container} customerScope`}>
             <div className={styles.authContainer}>
                  <div><AuthNavbar backTo={"/signup"} backToLabel={"SignUp"}/></div>
 
             <div className={styles.main}>
                     <div className={styles.textContainer}>
-                       <h1 className={styles.text}>Welcome back</h1> 
+                       <h1 className={`${styles.text} customerHeading`}>Welcome back</h1> 
                         <p className={styles.p}>Please enter your details to sign in.</p>
                     </div>
 
@@ -108,6 +129,10 @@ export default function SignInPage(){
                     loading={loading}
                     handleSubmit={handleSubmit}
                     lockout={lockout}
+                    fieldErrors={fieldErrors}
+                    formError={formError}
+                    setFieldErrors={setFieldErrors}
+                    setFormError={setFormError}
                 />
                 </div>
 
@@ -121,9 +146,9 @@ export default function SignInPage(){
                     <img src={imageWrapper} alt="BackgroundImage" />
                     <div className={styles.imgTopBadge}>
                         <span className={styles.topBadge}></span>
-                        <h1>Autumn / Winter Edition</h1></div>
+                        <p>Autumn / Winter Edition</p></div>
                     <div className={styles.imgBottomBadge}>
-                        <h1> <Sparkle size={20}/> THE EDITORIAL STANDARD</h1>
+                        <p> <Sparkle size={20}/> THE EDITORIAL STANDARD</p>
                         <p>"Curated everyday essentials for modern living"</p>
                         </div>
                 </div>
