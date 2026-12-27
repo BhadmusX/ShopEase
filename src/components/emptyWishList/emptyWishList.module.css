@@ -14,19 +14,19 @@
 .messageContainer{
   display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--space-5);
     justify-content: center;
     align-items: center;
     border: 1px solid #a0baac;
-    padding: 70px 20px;
-    border-radius: 10px;
+    padding: var(--space-16) var(--space-5);
+    border-radius: var(--radius-lg);
 }
 .iconContainer{
     background-color:#b3c7bc;
-    padding: 10px;
-    border-radius: 7px;
-    height: 65px;
-    width: 60px;
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    height: var(--size-empty-icon-height);
+    width: var(--size-empty-icon-width);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -35,35 +35,35 @@
 .container h1{
     font-family: sans-serif;
     font-weight: 600;
-    font-size: clamp(1.2rem, 3vw, 1.3rem);
+    font-size: var(--font-size-lg);
 }
 .container p{
     font-family: sans-serif;
     font-weight: 500;
-    font-size: clamp(1rem, 3vw, 1.3rem);
+    font-size: var(--font-size-base);
     text-align: center;
     color: #6a927d;
 }
 .shoppingBtn{
      font-family: sans-serif;
     font-weight: 600;
-    font-size: clamp(1rem, 3vw, 1.2rem);
+    font-size: var(--font-size-base);
     background-color: #005236;
     color: white;
     display: flex;
     flex-direction: row;
-    gap: 10px;
+    gap: var(--space-2);
     align-items: center;
-    border-radius: 7px;
+    border-radius: var(--radius-md);
     border: none;
-    padding: 10px 20px;
+    padding: var(--space-2) var(--space-5);
     text-align: center;
-    width: 200px;
+    width: var(--size-empty-action-width);
  }
  @media(min-width: 768px){
     .container{
         display: flex;
         flex-direction: column;
-        padding: 10vh 20vh;
+        padding: var(--space-16) var(--space-25);
     }
  }

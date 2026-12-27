@@ -9,27 +9,30 @@
 .labelContainer{
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--space-5);
 }
 label{
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: var(--space-1);
     font-family: sans-serif;
-    font-size: clamp(1rem, 3vw, 1.3rem);
+    font-size: var(--font-size-base);
 }
 input{
-    padding: 6px 6px;
+    padding: var(--space-1-5) var(--space-1-5);
     width: 100%;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     border: 1px solid grey;
+}
+input[aria-invalid="true"]{
+    border-color: #c55250;
 }
 .passwordContainer{
     position: relative;
 }
 .passwordContainer input{
     width: 100%;
-    padding-right: 40px;
+    padding-right: var(--space-10);
 }
 .passwordContainer button{
     border: none;
@@ -37,7 +40,7 @@ input{
     cursor: pointer;
     position: absolute;
     top: 50%;
-    right: 10px;
+    right: var(--space-2);
     background: none;
     transform: translateY(-50%);
     color: grey;
@@ -45,15 +48,15 @@ input{
 .signinbtn{
     background-color: #005236; 
    color: white;
-   padding: 9px 10px;
+   padding: var(--space-2) var(--space-2);
    border: none;
-   border-radius: 10px;
+   border-radius: var(--radius-lg);
    display: flex;
    flex-direction: row;
    justify-content: center;
    align-items: center;
-   font-size: clamp(0.9rem, 3vw, 1.2rem);
-   gap: 10px;
+   font-size: var(--font-size-base);
+   gap: var(--space-2);
    font-weight: 600;
    width: 100%;
    cursor: pointer;
@@ -67,11 +70,11 @@ input{
     display: flex;
     flex-direction: row;
     font-family: sans-serif;
-    gap: 5px;
-    font-size: clamp(0.9rem, 3vw, 1.1rem);
+    gap: var(--space-1);
+    font-size: var(--font-size-sm);
     justify-content: center;
     align-items: center;
-    padding: 20px 0;
+    padding: var(--space-5) 0;
 }
 .signUpText{
     color: grey;
@@ -87,10 +90,15 @@ input{
 }
 .lockoutMessage{
     border: 1px solid #c55250;
-    border-radius: 7px;
+    border-radius: var(--radius-md);
     background: #fff5f5;
     color: #8a2929;
-    padding: 8px 10px;
+    padding: var(--space-2) var(--space-2);
     font-family: sans-serif;
-    font-size: 0.9rem;
+    font-size: var(--font-size-sm);
+}
+.fieldError{
+    color: #8a2929;
+    font-size: var(--font-size-xs);
+    line-height: 1.3;
 }

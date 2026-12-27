@@ -6,10 +6,10 @@
 .orderCard{
 	display: flex;
 	flex-direction: column;
-	gap: 15px;
+	gap: var(--space-4);
 	background: #ffffff;
-	padding: 10px;
-	border-radius: 10px;
+	padding: var(--space-2);
+	border-radius: var(--radius-lg);
 	border: 1px solid #e2e8f0;
   box-shadow: 
     0 10px 25px -3px rgba(0, 0, 0, 0.08), /* Soft ambient spread */
@@ -25,24 +25,24 @@
 	font-family: sans-serif;
 }
 .topCard .orderDetails h1{
-	font-size: clamp(1rem, 3vw, 1.3rem);
+	font-size: var(--font-size-base);
 	font-weight: 500;
 }
 .topCard .orderDetails p{
-	font-size: clamp(0.9rem, 3vw, 1.2rem);
+	font-size: var(--font-size-sm);
 	color: grey;
 }
 .orderStatus{
-	max-height: 25px;
-	 padding: 5px  10px;
-    border-radius: 15px;
+	max-height: var(--size-status-badge-height);
+	 padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-pill);
     text-transform: capitalize;
     display: flex;
     flex-direction: row;
-    gap: 5px;
+    gap: var(--space-1);
     align-items: center;
     font-weight: 600;
-	font-size: clamp(0.9rem, 3vw, 1.1rem);
+	font-size: var(--font-size-sm);
 }
 .pending{
     background-color: #EDF2EE;
@@ -80,51 +80,51 @@
   }
 }
 .pulse{
-    height: 7px;
-    width: 7px;
+    height: var(--size-indicator);
+    width: var(--size-indicator);
     background-color: currentColor;
     display: block;
-    border-radius: 25px;
+    border-radius: var(--radius-pill);
     animation: statusPulse 2s infinite ease-in-out;
 }
 .productImage{
-	width: 60px;
-	height: 60px;
+	width: var(--size-order-thumbnail);
+	height: var(--size-order-thumbnail);
 	object-fit: contain;
-	flex: 0 0 56px;
+	flex: 0 0 var(--size-order-thumbnail);
 }
 
 .middleCard .orderDetails h1{
-	font-size: clamp(1.1rem, 3vw, 1.3rem);
+	font-size: var(--font-size-lg);
 	font-weight: 400;
 	text-transform: capitalize;
 }
 .middleCard .orderDetails div{
 	background-color: #BFDCC6;
 	color:#3F6350;
-	padding: 2px 5px;
-	border-radius: 4px;
+	padding: var(--space-1) var(--space-1-5);
+	border-radius: var(--radius-sm);
 	width: fit-content;
-	font-size: clamp(0.9rem, 3vw, 1.1rem);
+	font-size: var(--font-size-sm);
 }
 
 .bottomCard .orderTotal p{
-	font-size: clamp(1rem, 3vw, 1.2rem);
+	font-size: var(--font-size-base);
 }
 .bottomCard .orderTotal h1{
-	font-size: clamp(1.1rem, 3vw, 1.2rem);
+	font-size: var(--font-size-lg);
 	font-weight: 400;
 }
 
 .bottomCard button{
 	border: none;
-	border-radius: 7px;
+	border-radius: var(--radius-md);
 	background-color:#BFDCC6;
 	color: #005236;
-	padding: 2px 10px;
-	font-size: clamp(1rem, 3vw, 1.2rem);
+	padding: var(--space-1) var(--space-2);
+	font-size: var(--font-size-base);
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	gap: 5px;
+	gap: var(--space-1);
 }

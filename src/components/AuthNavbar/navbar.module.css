@@ -1,6 +1,6 @@
 .appname{
      color: #005236;
-    font-size: clamp(1.5rem, 4vw, 1.9rem);
+    font-size: var(--font-size-2xl);
     font-weight: 700;
     font-family:sans-serif;
 }
@@ -12,20 +12,20 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 10px;
+    padding: var(--space-5) var(--space-2);
     border-bottom: 1px solid #565E74;
 }
 .navLink{
     background-color: #005236;
-    font-size: clamp(1.1rem, 4vw, 1.3rem);
+    font-size: var(--font-size-lg);
     color: white;
-    padding: 7px 20px;
-    border-radius: 7px;
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius-md);
     font-weight: 600;
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 10px;
+    gap: var(--space-2);
     transition: ease-in-out 0.3s;
 }
 .navLink:hover{

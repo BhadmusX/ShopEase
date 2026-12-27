@@ -9,27 +9,30 @@
 .labelContainer{
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--space-5);
 }
 label{
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: var(--space-1);
     font-family: sans-serif;
-    font-size: clamp(1rem, 3vw, 1.3rem);
+    font-size: var(--font-size-base);
 }
 input{
-    padding: 6px 6px;
-    width: 300px;
-    border-radius: 6px;
+    padding: var(--space-1-5) var(--space-1-5);
+    width: var(--size-content-compact);
+    border-radius: var(--radius-sm);
     border: 1px solid grey;
+}
+input[aria-invalid="true"]{
+    border-color: #c55250;
 }
 .passwordContainer{
     position: relative;
 }
 .passwordContainer input{
     width: 100%;
-    padding-right: 40px;
+    padding-right: var(--space-10);
 }
 .passwordContainer button{
     border: none;
@@ -37,7 +40,7 @@ input{
     cursor: pointer;
     position: absolute;
     top: 50%;
-    right: 10px;
+    right: var(--space-2);
     background: none;
     transform: translateY(-50%);
     color: grey;
@@ -45,15 +48,15 @@ input{
 .createbtn{
     background-color: #005236; 
    color: white;
-   padding: 9px 10px;
+   padding: var(--space-2) var(--space-2);
    border: none;
-   border-radius: 10px;
+   border-radius: var(--radius-lg);
    display: flex;
    flex-direction: row;
    justify-content: center;
    align-items: center;
-   font-size: clamp(0.9rem, 3vw, 1.3rem);
-   gap: 10px;
+   font-size: var(--font-size-base);
+   gap: var(--space-2);
    font-weight: 600;
    width: 100%;
 }
@@ -61,15 +64,20 @@ input{
     display: flex;
     flex-direction: row;
     font-family: sans-serif;
-    gap: 5px;
-    font-size: clamp(0.9rem, 3vw, 1.3rem);
+    gap: var(--space-1);
+    font-size: var(--font-size-base);
     justify-content: center;
     align-items: center;
-    padding: 20px 0;
+    padding: var(--space-5) 0;
 }
 .signinText{
     color: grey;
 }
 .signin{
     color: #005236;
+}
+.fieldError{
+    color: #8a2929;
+    font-size: var(--font-size-xs);
+    line-height: 1.3;
 }

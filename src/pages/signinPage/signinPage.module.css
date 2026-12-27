@@ -4,12 +4,12 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 10px 30px;
-    gap: 50px;
+    padding: var(--space-2) var(--space-8);
+    gap: var(--space-12);
     box-sizing: border-box;
 }
 .main > div{
-    width: min(100%, 360px);
+    width: min(100%, var(--size-content-narrow));
 }
 .container{
     display: flex;
@@ -27,66 +27,66 @@
     font-family:sans-serif;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: var(--space-1);
     text-align: left;
     width: 100%;
-    padding: 10px 0;
+    padding: var(--space-2) 0;
 }
 
 .text{
-    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-size: var(--font-size-heading);
 }
 
 .p{
-    font-size: clamp(0.9rem, 3vw, 1rem);
+    font-size: var(--font-size-base);
 }
 .imageWrapper{
     display: none;
     position: relative;
 }
 .signInWrapper{
-    max-width: 300px;
+    max-width: var(--size-content-compact);
 }
 .imgTopBadge{
-    padding: 5px 10px;
+    padding: var(--space-1) var(--space-2);
     color: #07120d;
     position: absolute;
-    top: 30px;
-    right: 10px;
+    top: var(--space-7-5);
+    right: var(--space-2-5);
     background-color: #d8e3dd;
-    border-radius: 25px;
+    border-radius: var(--radius-pill);
     font-family: sans-serif;
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 5px;
+    gap: var(--space-1);
 }
 .topBadge{
-    height: 7px;
-    width: 7px;
+    height: var(--size-indicator);
+    width: var(--size-indicator);
     background-color: #1e5e43;
     display: block;
-    border-radius: 25px;
+    border-radius: var(--radius-pill);
     animation: topBadgePulse 2s infinite ease-in-out;
 }
 .imgTopBadge h1{
- font-size: 12px;
+ font-size: var(--font-size-xs);
 }
 .imgBottomBadge{
     position: absolute;
     background-color: #d8e3dd;
-    border-radius: 25px;
+    border-radius: var(--radius-pill);
     font-family: sans-serif;
-    bottom: 20px;
-    left: 20px;
-    padding: 20px 10px;
+    bottom: var(--space-5);
+    left: var(--space-5);
+    padding: var(--space-5) var(--space-2);
 }
 .imgBottomBadge h1{
-    font-size: 16px;
+    font-size: var(--font-size-base);
     color: #1e5e43;
 }
 .imgBottomBadge p {
-    font-size: 16px;
+    font-size: var(--font-size-base);
 }
 
 @keyframes topBadgePulse {

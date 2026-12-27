@@ -3,13 +3,13 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 20px;
-    padding: 20px 0;
+    gap: var(--space-5);
+    padding: var(--space-5) 0;
     background-color: #EEF0FF;
 }
 .appname{
      color: #005236;
-    font-size: clamp(1.3rem, 4vw, 1.5rem);
+    font-size: var(--font-size-xl);
     font-weight: 700;
     font-family:sans-serif;
 }
@@ -19,15 +19,15 @@
     justify-content: center;
     align-items: center;
     color: #006C49;
-    font-size: clamp(0.6rem, 2vw, 0.9rem);
-    gap: 15px;
+    font-size: var(--font-size-xs);
+    gap: var(--space-4);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-weight: 600;
 }
 
 .footerInfo2{
     color: #A3ABC4;
-    font-size: clamp(0.6rem, 2vw, 0.9rem);
+    font-size: var(--font-size-xs);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-weight: 600;
 }

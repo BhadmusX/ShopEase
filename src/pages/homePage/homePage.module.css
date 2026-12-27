@@ -11,18 +11,23 @@
 .main{
     display: flex;
     flex: 1;
+    width: 100%;
+    min-width: 0;
 }
 .container{
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 50px 0;
+    gap: var(--space-5);
+    padding: var(--space-12) 0;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 .hero{
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 20px;
+    gap: var(--space-5);
+    padding: var(--space-5);
 }
 @keyframes heroBadgePulse {
   0%, 100% {
@@ -35,65 +40,65 @@
   }
 }
 .heroBadge{
-    height: 7px;
-    width: 7px;
+    height: var(--size-indicator);
+    width: var(--size-indicator);
     background-color: #1e5e43;
     display: block;
-    border-radius: 25px;
+    border-radius: var(--radius-pill);
     animation: heroBadgePulse 2s infinite ease-in-out;
 }
 .heroBadgeContainer{
-     padding: 5px 10px;
+     padding: var(--space-1) var(--space-2);
     color: #07120d;
     background-color: #d8e3dd;
-    border-radius: 25px;
+    border-radius: var(--radius-pill);
     font-family: sans-serif;
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 5px;
+    gap: var(--space-1);
     width: fit-content;
 }
-.heroBadgeContainer h1{
-    font-size: 12px;
+.heroBadgeContainer p{
+    font-size: var(--font-size-xs);
 }
 .heroTopContainer{
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    padding: 20px; 
+    gap: var(--space-5);
+    padding: var(--space-5);
 }
 .heroHeader{
-   font-size: clamp(2rem, 3vw, 2.5rem);
+   font-size: var(--font-size-display);
    line-height: 1.2;
     font-weight: 700;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  
 }
 .heroText{
-   font-size: clamp(0.9rem, 3vw, 1.1rem);
+   font-size: var(--font-size-base);
    line-height: 1.4;
     font-weight: 400;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #8eac9c;
 }
 .heroBtn{
-     font-size: clamp(1.1rem, 3vw, 1.3rem);
+     font-size: var(--font-size-lg);
     font-weight: 600;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #005236;
     color: white;
     border: none;
-    padding: 7px 20px;
-    border-radius: 10px;  
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius-lg);
     text-align: center; 
     max-width: 100%;
     width: auto;
 }
 .heroImg{
   width: 100%;
-  max-width: 370px;
-  height: 500px;
-    border-radius: 20px;
+  max-width: var(--size-hero-image-mobile);
+  height: var(--size-hero-image);
+    border-radius: var(--radius-xl);
     overflow: hidden; 
 }
 .img{
@@ -107,24 +112,24 @@
     border-bottom: 0.5px solid #8eac9c;
     box-sizing: border-box;
     display: flex;
-    padding: 10px 0;
+    padding: var(--space-2) 0;
 }
 .reviewContainer{
-     font-size: clamp(0.6rem, 3vw, 1.1rem);
+     font-size: var(--font-size-sm);
     font-weight: 600;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
     display: flex;
     flex-direction: row;
-    gap: 5px;
+    gap: var(--space-1);
 }
 .reviewContainer div:not(:last-child) {
   border-right: 1px solid #8eac9c;
-  padding-right: 10px;
+  padding-right: var(--space-2);
 }
 .reviewTextContainer{
     display: flex;
     flex-direction: row;
-    gap: 5px;
+    gap: var(--space-1);
     align-items: center;
 }
 .reviewTextContainer span{
@@ -139,18 +144,18 @@
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 30px;
-    padding: 20px;
+    gap: var(--space-8);
+    padding: var(--space-5);
     border: 1px solid #8eac9c;
 }
 .badge{
 display: flex;
 flex-direction: row;
 font-family: sans-serif;
-gap: 5px;
+gap: var(--space-1);
 }
 .review, .return, .payment, .privacy{
-    font-size: clamp(0.8rem, 3vw, 1rem);
+    font-size: var(--font-size-sm);
 }
  .review p span{
  color: #8eac9c;
@@ -160,32 +165,32 @@ gap: 5px;
     flex-direction: row;
     align-items: center;
 }
-.payment h1{
-   font-size: clamp(0.8rem, 3vw, 0.9rem);
+.payment p{
+   font-size: var(--font-size-xs);
    color: #8eac9c; 
 }
 .payment div{
     display: flex;
     flex-direction: row;
-    gap: 10px;
+    gap: var(--space-2);
 }
 .payment span{
-    padding: 3px;
+    padding: var(--space-1);
     width: fit-content;
     background-color: white;
-    border-radius: 5px;
+    border-radius: var(--radius-sm);
     border: 1px solid #8eac9c;
 }
 .whyShop{
     background-color: #EEF0FF;
-    padding:50px 20px;
+    padding: var(--space-12) var(--space-5);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 30px;
+    gap: var(--space-8);
 }
 .whyShopHeader{
-    font-size: clamp(1.3rem, 3vw, 1.5rem);
+    font-size: var(--font-size-xl);
     font-weight: 600;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
 }
@@ -193,35 +198,35 @@ gap: 5px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: var(--space-5);
 }
 .card{
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: var(--space-5);
     align-items: center;
     text-align: center;
-    padding: 20px 20px;
+    padding: var(--space-5);
     background-color: white;
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
 }
 .icon{
     background-color: #BEFFDB;
     border-radius: 50%;
-    height: 40px;
-    width: 40px;
+    height: var(--size-spinner);
+    width: var(--size-spinner);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 }
 .cardHeader{
-    font-size: clamp(1.1rem, 3vw, 1.3rem);
+    font-size: var(--font-size-lg);
     font-weight: 600;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
 }
 .cardText{
-    font-size: clamp(0.6rem, 3vw, 1rem);
+    font-size: var(--font-size-sm);
     font-weight: 500;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
 }
@@ -231,8 +236,8 @@ gap: 5px;
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: clamp(24px, 4vw, 64px);
-        padding: 0 clamp(20px, 5vw, 20vh);
+        gap: clamp(var(--space-6), 4vw, var(--space-16));
+        padding: 0 clamp(var(--space-5), 5vw, 20vh);
     }
     .heroTopContainer{
         flex: 1 1 0;
@@ -241,22 +246,22 @@ gap: 5px;
     .heroImg{
   flex: 0 1 42%;
   width: 100%;
-  max-width: 500px;
-  height: clamp(360px, 48vw, 500px);
-    border-radius: 20px;
+  max-width: var(--size-hero-image);
+  height: clamp(22.5rem, 48vw, var(--size-hero-image));
+    border-radius: var(--radius-xl);
     overflow: hidden; 
 }
 .whyShop{
-    padding: clamp(40px, 7vw, 10vh) clamp(20px, 5vw, 20vh);
+    padding: clamp(var(--space-10), 7vw, 10vh) clamp(var(--space-5), 5vw, 20vh);
 }
 .badgeContainer{
-    padding: 20px clamp(20px, 5vw, 20vh);
+    padding: var(--space-5) clamp(var(--space-5), 5vw, 20vh);
 }
 .cardContainer{
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 20px;
+    gap: var(--space-5);
 }
 .card{
     flex: 1 1 0;

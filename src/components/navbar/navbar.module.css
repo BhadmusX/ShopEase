@@ -3,7 +3,7 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 10px;
+    padding: var(--space-5) var(--space-2);
     border-bottom: 1px solid #565E74;
     background-color: #005236;
     position: sticky;
@@ -12,7 +12,7 @@
 }
 .appname{
     color: #005236;
-    font-size: clamp(1.5rem, 4vw, 1.9rem);
+    font-size: var(--font-size-2xl);
     font-weight: 700;
     font-family:sans-serif;
     color: white;
@@ -27,14 +27,14 @@ a{
 .cartItems{
     background-color: #005236;
     color: white;
-    padding: 0 5px;
+    padding: 0 var(--space-1);
     border-radius: 50%;
     
 }
 .navIcons{
     display: flex;
     flex-direction: row;
-    gap: 15px;
+    gap: var(--space-4);
     color: #005236;
 }
 .iconLink{
@@ -47,25 +47,25 @@ a{
   right: -8px;
   background-color: #005236;
   color: white;
-  font-size: 0.7rem;
+  font-size: var(--font-size-xs);
   font-weight: 700;
-  min-width: 15px;
-  height: 15px;
+  min-width: var(--size-nav-count);
+  height: var(--size-nav-count);
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0 4px; 
+  padding: 0 var(--space-1);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
 }
 .hamburger{
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-1);
 }
 .span{
-    width: 20px;
-    height: 2px;
+    width: var(--size-menu-line-width);
+    height: var(--size-menu-line-height);
     background-color: white;
     display: block;
 }
@@ -73,7 +73,7 @@ a{
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: 15px;
+    gap: var(--space-4);
     position: relative;
 }
 .nav{
@@ -81,9 +81,9 @@ position: fixed;
   top: 0;
   right: 0;
   height: 100vh;
-  width: 250px;
+  width: var(--size-menu-width);
   background-color: white;
-  padding: 20px 24px;
+  padding: var(--space-5) var(--space-6);
   display: flex;
   flex-direction: column;
   box-shadow: -4px 0 12px rgba(0, 0, 0, 0.1);
@@ -92,20 +92,20 @@ position: fixed;
 .navUpperContainer{
  display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-6);
 }
 .navLowerContainer{
     margin-top: auto;
 }
 .logOutBtn{
-     font-size: clamp(1.1rem, 3vw, 1.3rem);
+     font-size: var(--font-size-lg);
      font-weight: 500;
     font-family: sans-serif;
     background-color: #005236;
     color: white;
     border: none;
-    padding: 8px 40px;
-    border-radius: 10px;  
+    padding: var(--space-2) var(--space-10);
+    border-radius: var(--radius-lg);
     text-align: center; 
     max-width: 100%;
     width: auto;
@@ -137,7 +137,7 @@ position: fixed;
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 .logoContainer{
-    width: 150px;
+    width: var(--size-logo);
     height: auto;
     object-fit: cover;
 }
@@ -149,14 +149,14 @@ position: fixed;
      text-decoration: none;
   color: #1A1A1A;
   font-family: 'Poppins', 'Segoe UI', sans-serif;
-  font-size: 1.1rem;
+  font-size: var(--font-size-lg);
   font-weight: 500;
-  padding: 8px 0;
+  padding: var(--space-2) 0;
   transition: color 0.2s ease;
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 7px;
+  gap: var(--space-2);
   color: #005236;
 }
 .navlink:hover{
