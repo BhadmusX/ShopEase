@@ -15,12 +15,41 @@ const SucessPage = () => {
     const [status, setStatus] = useState('loading');
     const [orderInfo, setOrderInfo] = useState(null);
     const [alreadyProcessed, setAlreadyProcessed] = useState(false);
-    const hasConfrimed = useRef(false);
-    const {clearCart, getCartItems} = useCart()
+    const [retryAttempt, setRetryAttempt] = useState(0);
+    const hasConfirmed = useRef(false);
+    const {getCartItems} = useCart()
 
     useEffect(( ) => {
-        if(hasConfrimed.current) return;
-        hasConfrimed.current = true
+        if(hasConfirmed.current) return;
+        hasConfirmed.current = true;
+
+        let cancelled = false;
+        let timeoutId;
+
+        async function waitForOrder() {
+            const params = new URLSearchParams({
+                sort: "createdAt_desc",
+                page: "1"
+            });
+
+            for(let attempt = 0; attempt < 12; attempt++){
+                await new Promise((resolve) => {
+                    timeoutId = window.setTimeout(resolve, 1000);
+                });
+                timeoutId = undefined;
+
+                if(cancelled) return null;
+
+                const orders = await fetchFromDb(`${API_URL}/orders/user/get?${params}`, {
+                    method: "GET"
+                });
+                const matchingOrder = orders.find((order) => order.stripeSessionId === sessionId);
+                if(matchingOrder) return matchingOrder;
+            }
+
+            return null;
+        }
+
         async function confirmOrder() {
             try{
                 if(!sessionId){
@@ -31,23 +60,36 @@ const SucessPage = () => {
                     headers: {'Content-Type': 'application/json'},
                     body: JSON.stringify({sessionId})
                 });
+                if(cancelled) return;
+
                 const processedResponse = data.message === "Order already processed";
                 setAlreadyProcessed(processedResponse);
-                setOrderInfo(data.orderInfo || (
+                let finalizedOrder = data.orderInfo || data.order || (
                     data.orderId ? {
                         orderId: data.orderId,
                         status: "pending"
                     } : null
-                ));
-                setStatus('success');
-                if(!processedResponse){
-                    await clearCart();
+                );
+
+                if(!finalizedOrder){
+                    setStatus("processing");
+                    finalizedOrder = await waitForOrder();
                 }
-                await getCartItems();
-                window.dispatchEvent(new Event("products:refresh"));
+
+                if(cancelled) return;
+
+                if(finalizedOrder){
+                    setOrderInfo(finalizedOrder);
+                    setStatus("success");
+                    await getCartItems();
+                    window.dispatchEvent(new Event("products:refresh"));
+                }else{
+                    setStatus("processing");
+                }
             }catch(err){
-                console.log(err);
-                setStatus('error');
+                if(cancelled) return;
+                console.error(err);
+                setStatus(err.code === "PAYMENT_NOT_COMPLETED" ? "payment_failed" : "confirmation_error");
                 await getCartItems();
                 window.dispatchEvent(new Event("products:refresh"));
             }
@@ -56,25 +98,51 @@ const SucessPage = () => {
         if(sessionId){
             confirmOrder();
         }else{
-            setStatus('error');
+            setStatus('confirmation_error');
         }
-    }, [sessionId, clearCart, getCartItems]);
+        return () => {
+            cancelled = true;
+            hasConfirmed.current = false;
+            if(timeoutId !== undefined) window.clearTimeout(timeoutId);
+        };
+    }, [sessionId, getCartItems, retryAttempt]);
+
+    
     if(status === 'loading') return <div className={`${styles.confirmOrder} customerScope`}><div className={styles.spinnerContainer}><div className={styles.spinner}></div></div>
     <p className={styles.confirmOrderText}>Confirming your order</p></div>
-    if(status === "error"){
+    if(status === "payment_failed" || status === "confirmation_error"){
+        const paymentFailed = status === "payment_failed";
         return (
             <div className={`${styles.appWrapper} customerScope`}>
                 <Navbar/>
                 <main className={styles.main}>
                     <div className={styles.paymentError}>
                         <h1 className={`${styles.paymentErrorText} customerHeading`}>
-                            Payment failed
+                            {paymentFailed ? "Payment not completed" : "We couldn't confirm your order"}
                         </h1>
                         <p className={styles.paymentErrorDescription}>
-                            Return to your cart and try again.
+                            {paymentFailed
+                                ? "Your payment was not completed. You can return to your cart and try again."
+                                : "Your payment may have gone through. Check My Orders before retrying to avoid paying twice."}
                         </p>
                         <div className={styles.btnContainer}>
-                            <Link to="/cart" className={styles.trackOrder}>Try again</Link>
+                            {paymentFailed ? (
+                                <Link to="/cart" className={styles.trackOrder}>Return to cart</Link>
+                            ) : (
+                                <>
+                                    <Link to="/orders" className={styles.trackOrder}>Check My Orders</Link>
+                                    <button
+                                        type="button"
+                                        className={styles.trackOrder}
+                                        onClick={() => {
+                                            setStatus("loading");
+                                            setRetryAttempt((attempt) => attempt + 1);
+                                        }}
+                                    >
+                                        Retry confirmation
+                                    </button>
+                                </>
+                            )}
                         </div>
                     </div>
                 </main>
@@ -91,8 +159,14 @@ const SucessPage = () => {
                         <CheckCircle2 size={40}  color="#005236"/>
                     </div>
                      <div className={styles.text}>
-                        <h1 className="customerHeading">payment Successful!</h1> 
-                        <p>Thank you for your purchase.</p>
+                        <h1 className="customerHeading">
+                            {status === "processing" ? "Payment received!" : "Payment successful!"}
+                        </h1>
+                        <p>
+                            {status === "processing"
+                                ? "Your order is being finalized and will appear in My Orders shortly."
+                                : "Thank you for your purchase."}
+                        </p>
                     </div>
                     {orderInfo && (
                         <div className={styles.orderSummary}>
@@ -107,7 +181,7 @@ const SucessPage = () => {
                     )}
 
                         <div className={styles.btnContainer}>
-                            <Link to="/orders" className={styles.trackOrder}><Truck size={20} color="#d8e3dd"/>Track Order</Link>
+                            <Link to={orderInfo?._id ? `/orders/${orderInfo._id}` : "/orders"} className={styles.trackOrder}><Truck size={20} color="#d8e3dd"/>Track Order</Link>
                             <Link to="/shop" className={styles.shopLink}>Continue Shopping <MoveRight size={20} color="#005236"/></Link>
                          </div>
 
