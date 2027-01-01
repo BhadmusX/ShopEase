@@ -1,17 +1,29 @@
 import { useEffect } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { ArrowLeft, RotateCcw, ShoppingCart } from "lucide-react";
 import { Navbar } from "../../components/navbar/navbar";
 import { Footer } from "../../components/footer/footer";
 import styles from "./cancelPage.module.css";
 import { useCart } from "../../hooks/useCart";
+import fetchFromDb from "../../utils/fetchFromDb";
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 const CancelPage = () => {
     const {getCartItems} = useCart();
+    const [searchParams] = useSearchParams();
+    const sessionId = searchParams.get("session_id");
 
     useEffect(() => {
         getCartItems();
-    }, [getCartItems]);
+        if (!sessionId) return;
+
+        fetchFromDb(`${API_URL}/payment/cancel?session_id=${encodeURIComponent(sessionId)}`, {
+            method: "POST"
+        }).catch((error) => {
+            console.error("Failed to cancel payment session:", error);
+        });
+    }, [getCartItems, sessionId]);
 
     return (
         <div className={`${styles.appWrapper} customerScope`}>
